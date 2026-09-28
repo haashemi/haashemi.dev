@@ -6,8 +6,4 @@ allowBuilds:
 
 engineStrict: true
 
-nodeLinker: hoisted
-
-packageManagerStrictVersion: true
-
 savePrefix: ""

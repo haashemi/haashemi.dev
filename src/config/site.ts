@@ -41,7 +41,7 @@ export const site = {
 
   projects: [
     {
-      state: "on-hold",
+      state: "active",
       title: "HXLab",
       url: { title: "hxlab.ir", href: "https://hxlab.ir" },
     },
