@@ -13,13 +13,13 @@ const blogPostSchema = z.object({
 
 const projectSchema = z.object({
   title: z.string(),
-  status: z.enum(["active", "on-hold", "stopped"]),
+  category: z.enum(["client", "project", "hobby"]),
+  status: z.enum(["under-development", "active", "stable", "on-hold", "dropped"]),
   url: z.object({
     title: z.string(),
     href: z.string(),
   }),
   logo: z.string().optional(),
-  order: z.number().optional(),
 });
 
 const projectContentSchema = z.object({
@@ -30,6 +30,7 @@ const projectContentSchema = z.object({
 export type BlogPost = z.infer<typeof blogPostSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type ProjectContent = z.infer<typeof projectContentSchema>;
+export type ProjectCategory = Project["category"];
 export type ProjectStatus = Project["status"];
 
 export interface Entry<T> {
@@ -71,15 +72,25 @@ export const blogPosts = parseEntries(postFiles, "/content/posts", blogPostSchem
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-export const projects = parseEntries(pick(projectFiles, isProjectIndex), "/content/projects", projectSchema).toSorted(
-  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title),
-);
+// Project folders are named `<order>-<id>`, e.g. `1-bazitory`.
+const orderPrefixRegex = /^(\d+)-/;
+
+function parseOrder(id: string) {
+  const match = orderPrefixRegex.exec(id);
+  if (!match) throw new Error(`Project folder "${id}" must start with an order prefix, e.g. "1-${id}"`);
+
+  return { order: Number(match[1]), id: id.slice(match[0].length) };
+}
+
+export const projects = parseEntries(pick(projectFiles, isProjectIndex), "/content/projects", projectSchema)
+  .map((entry) => ({ ...entry, ...parseOrder(entry.id) }))
+  .toSorted((a, b) => a.order - b.order);
 
 export const projectContents = parseEntries(
   pick(projectFiles, (path) => !isProjectIndex(path)),
   "/content/projects",
   projectContentSchema,
-);
+).map((entry) => ({ ...entry, id: parseOrder(entry.id).id }));
 
 export function getNestedContent(projectId: string) {
   return projectContents

@@ -1,7 +1,7 @@
 import type { Project } from "@/content/collections";
 
 import { Icon } from "@/components/icon";
-import { statusColors } from "@/lib/project";
+import { statusColors, statusLabels } from "@/lib/project";
 import { cn } from "@/lib/utils";
 
 const getIconForUrl = (href: string) => (href.includes("t.me") || href.includes("telegram.org") ? "telegram" : "globe");
@@ -38,7 +38,7 @@ export function ProjectHeader({ project, size = "lg" }: ProjectHeaderProps) {
                   project.status === "active" && "animate-status-pulse",
                 )}
               />
-              <span className="capitalize">{project.status}</span>
+              <span>{statusLabels[project.status]}</span>
             </div>
           </div>
 

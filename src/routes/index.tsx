@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { List, ListItem, SectionTitle } from "@/components/section";
-import { site } from "@/config/site";
 import { getHomeData } from "@/content/queries";
-import { statusColors } from "@/lib/project";
+import { categories, statusColors } from "@/lib/project";
 
 export const Route = createFileRoute("/")({
   loader: () => getHomeData(),
@@ -23,44 +22,35 @@ function Home() {
         </p>
       </section>
 
-      <section className="space-y-4">
-        <SectionTitle>Working On:</SectionTitle>
-        <List>
-          {site.clients.map((client) => (
-            <ListItem
-              key={client.title}
-              label={<span>{client.title}</span>}
-              action={
-                <a href={client.url.href} className={linkClass}>
-                  {client.url.title}
-                </a>
-              }
-            />
-          ))}
-        </List>
-      </section>
-
-      <section className="space-y-4">
-        <SectionTitle>Projects:</SectionTitle>
-        <List>
-          {projects.map((project) => (
-            <ListItem
-              key={project.id}
-              bullet={statusColors[project.status]}
-              label={
-                <Link to="/projects/$title/" params={{ title: project.id }} className={linkClass}>
-                  {project.title}
-                </Link>
-              }
-              action={
-                <a href={project.url.href} className={linkClass}>
-                  {project.url.title}
-                </a>
-              }
-            />
-          ))}
-        </List>
-      </section>
+      {categories.map((category) => (
+        <section key={category.id} className="space-y-4">
+          <SectionTitle>{category.title}:</SectionTitle>
+          <List>
+            {projects
+              .filter((project) => project.category === category.id)
+              .map((project) => (
+                <ListItem
+                  key={project.id}
+                  bullet={statusColors[project.status]}
+                  label={
+                    project.hasContent ? (
+                      <Link to="/projects/$title/" params={{ title: project.id }} className={linkClass}>
+                        {project.title}
+                      </Link>
+                    ) : (
+                      <span>{project.title}</span>
+                    )
+                  }
+                  action={
+                    <a href={project.url.href} className={linkClass}>
+                      {project.url.title}
+                    </a>
+                  }
+                />
+              ))}
+          </List>
+        </section>
+      ))}
 
       <section className="space-y-4">
         <SectionTitle>Blog Posts:</SectionTitle>

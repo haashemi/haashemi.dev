@@ -14,7 +14,7 @@ const params =
     Object.fromEntries(keys.map((key) => [key, input[key]])) as Record<T, string>;
 
 function findProject(title: string) {
-  const project = projects.find((entry) => entry.id === title);
+  const project = projects.find((entry) => entry.id === title && entry.body.trim() !== "");
   if (!project) throw notFound();
 
   return project;
@@ -24,7 +24,7 @@ export const getHomeData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(() => ({
     posts: blogPosts.map(({ id, data }) => ({ id, title: data.title })),
-    projects: projects.map(({ id, data }) => ({ id, ...data })),
+    projects: projects.map(({ id, data, body }) => ({ id, ...data, hasContent: body.trim() !== "" })),
   }));
 
 export const getPost = createServerFn({ method: "GET" })

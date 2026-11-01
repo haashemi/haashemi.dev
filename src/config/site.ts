@@ -23,19 +23,4 @@ export const site = {
     { title: "Go", icon: "go" },
     { title: "TypeScript", icon: "typescript" },
   ],
-
-  clients: [
-    {
-      title: "Bazitory",
-      url: { title: "bazitory.com", href: "https://bazitory.com" },
-    },
-    {
-      title: "Epic-Center",
-      url: { title: "epic-center.ir", href: "https://epic-center.ir" },
-    },
-    {
-      title: "Revine",
-      url: { title: "revine.ir", href: "https://revine.ir" },
-    },
-  ],
 } as const;

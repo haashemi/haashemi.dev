@@ -9,9 +9,11 @@
 
 @theme inline {
   --color-focus-ring: var(--focus-ring);
+  --color-status-under-development: var(--status-under-development);
   --color-status-active: var(--status-active);
+  --color-status-stable: var(--status-stable);
   --color-status-on-hold: var(--status-on-hold);
-  --color-status-stopped: var(--status-stopped);
+  --color-status-dropped: var(--status-dropped);
   --shadow-overlay: var(--shadow-overlay);
   --animate-status-pulse: status-pulse 2s ease-out infinite;
   --font-sans: var(--font-space-mono);
@@ -92,9 +94,11 @@
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.705 0.015 286.067);
   --focus-ring: oklch(0.552 0.016 285.938);
+  --status-under-development: oklch(0.623 0.214 259.815);
   --status-active: oklch(0.723 0.219 149.579);
+  --status-stable: oklch(0.704 0.14 182.503);
   --status-on-hold: oklch(0.795 0.184 86.047);
-  --status-stopped: oklch(0.637 0.237 25.331);
+  --status-dropped: oklch(0.637 0.237 25.331);
   --shadow-overlay: 0 16px 48px -12px #18181b33;
 }
 
