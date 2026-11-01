@@ -1,5 +1,8 @@
 @import "tailwindcss";
-@import "satteri-callouts/theme/github";
+@import "@fontsource/space-mono/latin-400.css";
+@import "@fontsource/space-mono/latin-700.css";
+@import "./highlight.css";
+@import "./callouts.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -49,6 +52,7 @@
 }
 
 :root {
+  --font-space-mono: "Space Mono", monospace;
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);

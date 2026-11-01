@@ -1,0 +1,54 @@
+/* GitHub-style alerts rendered by @tanstack/markdown's calloutsExtension. */
+
+.markdown-alert {
+  --alert-color: var(--color-muted-foreground);
+
+  margin-block: 1.25em;
+  padding: 0.5rem 1rem;
+  border-left: 0.25em solid var(--alert-color);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0 0.5rem;
+  font-weight: 700;
+  color: var(--alert-color);
+}
+
+.markdown-alert-content > :first-child {
+  margin-top: 0;
+}
+
+.markdown-alert-content > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-alert-note {
+  --alert-color: #4493f8;
+}
+
+.markdown-alert-tip {
+  --alert-color: #3fb950;
+}
+
+.markdown-alert-important {
+  --alert-color: #ab7df8;
+}
+
+.markdown-alert-warning {
+  --alert-color: #d29922;
+}
+
+.markdown-alert-caution {
+  --alert-color: #f85149;
+}

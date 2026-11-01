@@ -38,47 +38,4 @@ export const site = {
       url: { title: "revine.ir", href: "https://revine.ir" },
     },
   ],
-
-  projects: [
-    {
-      state: "active",
-      title: "HXLab",
-      url: { title: "hxlab.ir", href: "https://hxlab.ir" },
-    },
-    {
-      state: "active",
-      title: "GirlyEvents",
-      url: { title: "girlyevents.ir", href: "https://girlyevents.ir" },
-    },
-    {
-      state: "active",
-      title: "ClownCounter",
-      url: { title: "tg:@clowncounterbot", href: "https://t.me/ClownCounterBot" },
-    },
-    {
-      state: "on-hold",
-      title: "Markdown Editor",
-      url: { title: "mde.haashemi.dev", href: "https://mde.haashemi.dev" },
-    },
-    {
-      state: "on-hold",
-      title: "TGO",
-      url: { title: "gh:haashemi/tgo", href: "https://github.com/haashemi/tgo" },
-    },
-    {
-      state: "on-hold",
-      title: "mypac",
-      url: { title: "gh:haashemi/mypac", href: "https://github.com/haashemi/mypac" },
-    },
-    {
-      state: "stopped",
-      title: "Writer",
-      url: { title: "gh:haashemi/writer", href: "https://github.com/haashemi/writer" },
-    },
-    {
-      state: "stopped",
-      title: "Painter",
-      url: { title: "gh:haashemi/painter", href: "https://github.com/haashemi/painter" },
-    },
-  ],
 } as const;
