@@ -12,4 +12,5 @@ export default defineConfig(
   },
   { rules: { "@typescript-eslint/only-throw-error": "off" } },
   { files: ["src/routes/**"], rules: { "react-refresh/only-export-components": "off" } },
+  { ignores: [".agents/**"] },
 );
