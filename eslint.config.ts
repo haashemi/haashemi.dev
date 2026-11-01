@@ -7,19 +7,9 @@ export default defineConfig(
     esm: true,
     strict: true,
     react: true,
-    typescript: { tsconfigRootDir: import.meta.dirname },
+    ignores: ["src/routeTree.gen.ts", ".output/**", ".tanstack/**", "dist/**"],
     tailwind: { entryPoint: "./src/styles/globals.css" },
-    ignores: ["src/routeTree.gen.ts", ".output", ".tanstack"],
   },
-  {
-    rules: {
-      // TanStack Router's `throw notFound()` / `throw redirect()` idiom.
-      "@typescript-eslint/only-throw-error": "off",
-    },
-  },
-  {
-    // Route files export a `Route` object; the router plugin handles their HMR.
-    files: ["src/routes/**"],
-    rules: { "react-refresh/only-export-components": "off" },
-  },
+  { rules: { "@typescript-eslint/only-throw-error": "off" } },
+  { files: ["src/routes/**"], rules: { "react-refresh/only-export-components": "off" } },
 );

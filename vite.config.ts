@@ -1,6 +1,7 @@
+import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 import { site } from "./src/config/site.ts";
@@ -8,11 +9,6 @@ import { site } from "./src/config/site.ts";
 const excludeFromSitemap = { sitemap: { exclude: true } };
 
 export default defineConfig({
-  resolve: { tsconfigPaths: true },
-  server: { port: 4321 },
-  // The prerenderer crawls through the preview server; pin it to IPv4 so `localhost` can't resolve to an unreachable ::1.
-  preview: { host: "127.0.0.1" },
-
   plugins: [
     tailwindcss(),
     tanstackStart({
@@ -20,8 +16,7 @@ export default defineConfig({
         enabled: true,
         crawlLinks: true,
         failOnError: true,
-        // Crawled short links (e.g. `/urls/telegram` from post bodies) are redirects, not pages.
-        onSuccess: ({ page }) => (page.path.startsWith("/urls/") ? { sitemap: { exclude: true } } : undefined),
+        onSuccess: ({ page }) => (page.path.startsWith("/urls/") ? excludeFromSitemap : undefined),
       },
       sitemap: { host: site.url },
       pages: [
@@ -31,6 +26,13 @@ export default defineConfig({
         ...Object.keys(site.urls).map((key) => ({ path: `/urls/${key}/` })),
       ],
     }),
-    viteReact(),
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
   ],
+  css: { transformer: "lightningcss" },
+  resolve: { tsconfigPaths: true },
+
+  server: { host: true, port: 3000, strictPort: true },
+  build: { cssMinify: "lightningcss", emptyOutDir: true },
+  preview: { host: true, port: 3000, strictPort: true },
 });

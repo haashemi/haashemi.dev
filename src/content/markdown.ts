@@ -38,7 +38,7 @@ function smartQuotes(document: MarkdownDocument) {
     if (Array.isArray(value)) return value.forEach(visit);
     if (!value || typeof value !== "object") return;
 
-    const node = value as Record<string, unknown>;
+    const node = value as { type?: unknown; value?: unknown; [key: string]: unknown };
 
     if (node.type === "text" && typeof node.value === "string") {
       const text = node.value.replace(/["']/g, (quote, offset: number, source: string) => {
