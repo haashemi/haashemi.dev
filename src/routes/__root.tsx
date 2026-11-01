@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import spaceMono from "@fontsource/space-mono/files/space-mono-latin-400-normal.woff2?url";
 import spaceMonoBold from "@fontsource/space-mono/files/space-mono-latin-700-normal.woff2?url";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
@@ -36,20 +34,19 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
-  component: Outlet,
   notFoundComponent: NotFound,
 });
 
-function RootDocument({ children }: { children: ReactNode }) {
+function RootDocument() {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
         <div className="mx-auto flex min-h-svh w-full max-w-prose flex-col sm:border-x">
           <Header />
-          {children}
+          <Outlet />
           <Footer />
         </div>
         <Scripts />
