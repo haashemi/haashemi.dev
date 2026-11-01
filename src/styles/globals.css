@@ -8,6 +8,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-focus-ring: var(--focus-ring);
+  --color-status-active: var(--status-active);
+  --color-status-on-hold: var(--status-on-hold);
+  --color-status-stopped: var(--status-stopped);
+  --shadow-overlay: var(--shadow-overlay);
+  --animate-status-pulse: status-pulse 2s ease-out infinite;
   --font-sans: var(--font-space-mono);
   --font-mono: var(--font-space-mono);
   --font-heading: var(--font-space-mono);
@@ -85,6 +91,11 @@
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.705 0.015 286.067);
+  --focus-ring: oklch(0.552 0.016 285.938);
+  --status-active: oklch(0.723 0.219 149.579);
+  --status-on-hold: oklch(0.795 0.184 86.047);
+  --status-stopped: oklch(0.637 0.237 25.331);
+  --shadow-overlay: 0 16px 48px -12px #18181b33;
 }
 
 .dark {
@@ -119,6 +130,67 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.552 0.016 285.938);
+  --focus-ring: oklch(0.705 0.015 286.067);
+  --shadow-overlay: 0 16px 48px -12px #000000cc;
+}
+
+@keyframes status-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--status-active);
+  }
+  to {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@keyframes leader-march {
+  to {
+    background-position: 12px 0;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Dashed list leader; its dashes march when the parent `group` is hovered. */
+@utility leader {
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--border) 50%, transparent 50%);
+  background-size: 6px 1px;
+
+  :where(.group):hover & {
+    background-image: linear-gradient(90deg, var(--foreground) 50%, transparent 50%);
+    animation: leader-march 0.6s linear infinite;
+  }
+}
+
+/* Block cursor after the text: shown on hover/focus, or always with `cursor-on`. */
+@utility terminal-cursor {
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: currentColor;
+    opacity: 0;
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &.cursor-on::after {
+    opacity: 1;
+    animation: cursor-blink 1s steps(1) infinite;
+  }
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 1rem 1rem;
 }
 
 @layer base {
@@ -136,5 +208,16 @@
     @apply scroll-smooth font-mono sm:scrollbar-gutter-both;
     color-scheme: dark;
     scrollbar-color: var(--color-primary) var(--color-background);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
   }
 }

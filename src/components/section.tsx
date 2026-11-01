@@ -23,10 +23,10 @@ interface ListItemProps {
 
 export function ListItem({ bullet = "bg-muted-foreground", label, action }: ListItemProps) {
   return (
-    <li className="flex items-center gap-2">
+    <li className="group flex items-center gap-2">
       <div className={cn("aspect-square size-1", bullet)} />
       {label}
-      <span className="flex-1 border-t border-dashed" />
+      <span className="leader min-w-4 flex-1" />
       {action}
     </li>
   );

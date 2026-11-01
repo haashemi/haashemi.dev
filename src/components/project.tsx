@@ -31,7 +31,13 @@ export function ProjectHeader({ project, size = "lg" }: ProjectHeaderProps) {
           <div className="flex flex-col gap-2">
             <Title className={size === "lg" ? "text-xl" : "text-lg"}>{project.title}</Title>
             <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-              <div className={cn("size-1.5 rounded-full", statusColors[project.status])} />
+              <div
+                className={cn(
+                  "size-1.5 rounded-full",
+                  statusColors[project.status],
+                  project.status === "active" && "animate-status-pulse",
+                )}
+              />
               <span className="capitalize">{project.status}</span>
             </div>
           </div>
