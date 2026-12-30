@@ -1,9 +1,11 @@
 allowBuilds:
   esbuild: true
   sharp: true
-  simple-git-hooks: true
-  unrs-resolver: true
 
 engineStrict: true
 
 savePrefix: ""
+
+# Plugins peer-depend on `vite`; point them at the one Vite+ ships so only one copy is installed.
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000

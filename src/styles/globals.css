@@ -168,10 +168,10 @@
     }
   }
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
+    @apply overflow-x-hidden bg-background text-foreground;
   }
   html {
-    @apply scroll-smooth font-mono sm:scrollbar-gutter-both scrollbar-thumb-muted;
+    @apply scrollbar-thumb-muted scroll-smooth font-mono sm:scrollbar-gutter-both;
     color-scheme: dark;
   }
   :focus-visible {
